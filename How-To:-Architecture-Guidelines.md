@@ -47,9 +47,7 @@ Once the Repository is provided using Dagger-Hilt, we need to inject it into our
 
 ```kotlin
 @HiltViewModel
-class ShoppingViewModel @Inject constructor(
-    repo: ShoppingRepository
-): ViewModel() {
+class ShoppingViewModel @Inject constructor(repo: ShoppingRepository): ViewModel() {
     val items: StateFlow<AppResult<List<ShoppingItem>>> = repo
         .getAllShoppingItems()
         .stateIn(
@@ -57,6 +55,7 @@ class ShoppingViewModel @Inject constructor(
             started = SharingStarted.WhileSubscribed(),
             initialValue = AppResult.Loading()
         )
+
     fun insertWithName(name: String) {
         viewModelScope.launch{
             //call insert function of repo
