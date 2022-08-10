@@ -64,6 +64,7 @@ class ShoppingViewModel @Inject constructor(repo: ShoppingRepository): ViewModel
     //Define further presentation logic here...
 }
 ```
+Alternatively to directly calling `viewModelScope.launch`, we can also turn the Operation into a `Flow` directly in the `ViewModel`.
 
 ### A UI
 Finally, in the UI we can get Data from the Presentation Layer.
